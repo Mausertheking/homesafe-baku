@@ -167,7 +167,7 @@ class _Story extends StatelessWidget {
                 const SizedBox(width: 18),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(l.showcaseTry, style: const TextStyle(fontSize: 15, height: 1.45, fontWeight: FontWeight.w600)),
+                    Text(l.showcaseTry, style: const TextStyle(fontSize: 15, height: 1.45, fontWeight: FontWeight.w600, color: Color(0xFF14262A))),
                     const SizedBox(height: 6),
                     Row(children: [
                       const Icon(Icons.lock_outline_rounded, size: 16, color: brandTeal),
@@ -176,7 +176,7 @@ class _Story extends StatelessWidget {
                     ]),
                     const SizedBox(height: 4),
                     TextButton.icon(
-                      style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 36)),
+                      style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 36), foregroundColor: brandTeal),
                       onPressed: () => launchUrl(Uri.parse(sourceUrl)),
                       icon: const Icon(Icons.code_rounded, size: 18),
                       label: Text(l.showcaseSource),
