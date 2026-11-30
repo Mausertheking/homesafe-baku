@@ -173,9 +173,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         for (final q in [l.chatSuggest1, l.chatSuggest2, l.chatSuggest3])
                           Padding(
                             padding: const EdgeInsets.only(bottom: 8),
-                            child: ActionChip(
-                              avatar: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
-                              label: Text(q, softWrap: true),
+                            // A full-width button, so long examples wrap
+                            // instead of being cut off on narrow phones.
+                            child: OutlinedButton.icon(
+                              style: OutlinedButton.styleFrom(
+                                alignment: Alignment.centerLeft,
+                                minimumSize: const Size.fromHeight(44),
+                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                              ),
+                              icon: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
+                              label: Text(q, textAlign: TextAlign.start),
                               onPressed: _sending ? null : () => _send(q),
                             ),
                           ),
