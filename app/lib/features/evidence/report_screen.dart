@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -5,10 +7,17 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/analytics.dart';
 import '../../core/callables.dart';
+import '../../core/content_strings.dart';
+import '../../core/demo.dart';
+import '../../core/pdf_builder.dart';
+import '../../core/platform/platform.dart';
 import '../../core/settings.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import '../checks/rules_repository.dart';
 import '../home_profile/home_profile.dart';
+import 'evidence_repository.dart';
+import 'local_evidence_repository.dart';
 
 /// Pick a date range; the generateReport function builds the PDF and returns
 /// a short-lived signed link.
@@ -46,6 +55,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
 
   Future<void> _generate() async {
     final l = AppLocalizations.of(context);
+    if (browserEdition) return _generateInBrowser(l);
     setState(() {
       _busy = true;
       _error = null;
@@ -67,6 +77,109 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
       if (mounted) setState(() => _busy = false);
     }
   }
+
+  /// Browser version: build the PDF on this device from the local evidence log
+  /// and download it.
+  Future<void> _generateInBrowser(AppLocalizations l) async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final lang = ref.read(settingsProvider).language;
+      final t = ref.read(contentStringsProvider);
+      final profile = ref.read(homeProfileProvider);
+      final repo = ref.read(evidenceRepositoryProvider) as LocalEvidenceRepository;
+      final from = DateTime(_range.start.year, _range.start.month, _range.start.day);
+      final to = DateTime(_range.end.year, _range.end.month, _range.end.day, 23, 59, 59);
+      final items = (await repo.all()).where((e) {
+        final at = e.createdAt?.toLocal();
+        return at != null && !at.isBefore(from) && !at.isAfter(to);
+      }).toList();
+      final gas = await ref.read(ruleSetProvider('gas_co').future);
+      final damp = await ref.read(ruleSetProvider('damp_mold').future);
+      final reasonOf = {for (final r in [...gas.rules, ...damp.rules]) r.id: r.result.reasonKey};
+
+      final entries = <ReportEntry>[];
+      for (final e in items) {
+        var label = _typeLabel(l, e.type);
+        var text = e.text;
+        final lines = <String>[];
+        if (e.type == EvidenceType.check) {
+          try {
+            final j = jsonDecode(e.text) as Map<String, dynamic>;
+            final level = switch (j['level']) { 'red' => l.levelRed, 'amber' => l.levelAmber, _ => l.levelGreen };
+            label = '${j['check'] == 'gas_co' ? l.checkGasTitle : l.checkDampTitle}: $level';
+            for (final id in (j['matchedRuleIds'] as List? ?? const [])) {
+              final key = reasonOf[id];
+              if (key != null) lines.add(t(key));
+            }
+            if (lines.isEmpty) lines.add(t('rule.default.reason'));
+            text = '';
+          } catch (_) {}
+        }
+        entries.add(ReportEntry(
+          label: label,
+          time: e.createdAt,
+          sha256: e.sha256,
+          text: text,
+          lines: lines,
+          photo: e.storagePath == null ? null : await repo.photoBytes(e.storagePath!),
+        ));
+      }
+
+      String v(String? key) => key == null ? '—' : l.lookupProfileValue(key);
+      final bytes = await buildReportPdf(
+        t: t,
+        language: lang,
+        from: from,
+        to: to,
+        profile: [
+          (l.profileRole, v(switch (profile.role) { 'renter' => 'roleRenter', 'owner' => 'roleOwner', _ => null })),
+          (l.profileDistrict, profile.district == null ? '—' : t('district.${profile.district}')),
+          (l.profileHeating, v(_heatingKey(profile.heatingType))),
+          (l.profileWaterHeater, v(_heaterKey(profile.heaterLocation))),
+          (l.profileCoAlarm, v(switch (profile.hasCoAlarm) { 'yes' => 'yes', 'no' => 'no', 'not_sure' => 'notSure', _ => null })),
+        ],
+        entries: entries,
+        noItems: t('report.no_items'),
+        disclaimer: t('report.disclaimer'),
+      );
+      await saveFile(bytes, 'HomeSafe-report-${DateFormat('yyyy-MM-dd').format(DateTime.now())}.pdf', 'application/pdf');
+      ref.read(analyticsProvider).log('report_generated');
+      if (mounted) setState(() => _url = 'downloaded');
+    } catch (e) {
+      debugPrint('report failed: $e');
+      if (mounted) setState(() => _error = l.errorGeneric);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  static String _typeLabel(AppLocalizations l, EvidenceType t) => switch (t) {
+        EvidenceType.photo => l.evidenceTypePhoto,
+        EvidenceType.note => l.evidenceTypeNote,
+        EvidenceType.symptom => l.evidenceTypeSymptom,
+        EvidenceType.check => l.evidenceTypeCheck,
+        EvidenceType.letter => l.evidenceTypeLetter,
+      };
+
+  static String? _heatingKey(String? v) => switch (v) {
+        'individual_gas_heater' => 'heatingIndividualGas',
+        'gas_boiler' => 'heatingGasBoiler',
+        'central_heating' => 'heatingCentral',
+        'electric' => 'heatingElectric',
+        'other' => 'heatingOther',
+        _ => null,
+      };
+
+  static String? _heaterKey(String? v) => switch (v) {
+        'bathroom' => 'waterHeaterBathroom',
+        'kitchen' => 'waterHeaterKitchen',
+        'other' => 'waterHeaterOther',
+        'none' => 'waterHeaterNone',
+        _ => null,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -99,7 +212,11 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
             label: Text(_busy ? l.reportGenerating : l.reportGenerate),
           ),
           if (_error != null) ...[const SizedBox(height: 16), NoticeBanner(text: _error!, icon: Icons.error_outline)],
-          if (_url != null) ...[
+          if (_url != null && browserEdition) ...[
+            const SizedBox(height: 20),
+            NoticeBanner(text: l.reportReady, icon: Icons.check_circle_outline),
+          ],
+          if (_url != null && !browserEdition) ...[
             const SizedBox(height: 20),
             NoticeBanner(text: '${l.reportReady} ${l.reportLinkExpires}', icon: Icons.check_circle_outline),
             const SizedBox(height: 12),
@@ -113,4 +230,25 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
       ),
     );
   }
+}
+
+/// Profile value ids (the same keys the server maps in functions/src/i18n.ts).
+extension on AppLocalizations {
+  String lookupProfileValue(String key) => switch (key) {
+        'roleRenter' => roleRenter,
+        'roleOwner' => roleOwner,
+        'heatingIndividualGas' => heatingIndividualGas,
+        'heatingGasBoiler' => heatingGasBoiler,
+        'heatingCentral' => heatingCentral,
+        'heatingElectric' => heatingElectric,
+        'heatingOther' => heatingOther,
+        'waterHeaterBathroom' => waterHeaterBathroom,
+        'waterHeaterKitchen' => waterHeaterKitchen,
+        'waterHeaterOther' => waterHeaterOther,
+        'waterHeaterNone' => waterHeaterNone,
+        'yes' => yes,
+        'no' => no,
+        'notSure' => notSure,
+        _ => key,
+      };
 }

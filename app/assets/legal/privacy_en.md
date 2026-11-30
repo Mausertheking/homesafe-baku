@@ -30,6 +30,10 @@ Answers about symptoms can be health information, which the law protects special
 - To prevent abuse, we record when the assistant is used and the length of each message, but never the message itself.
 - We do not sell your data and do not use it for advertising.
 
+## Browser version (web link)
+
+If you use HomeSafe in a web browser, there is no account. Your home profile, check history, evidence (photos and notes), letters and reports are stored only in this browser on this device and are never uploaded. Fingerprints and times are recorded by your device. You can download everything or delete it in Settings. If you use the AI assistant, your message (and photo, if you add one) is sent through our server to Google's Gemini service together with your home profile facts and latest check result; we do not store the conversation. To prevent abuse we count requests per visitor per day using a scrambled code made from your internet address, never the address itself, and delete these counts after two days.
+
 ## Where it is stored
 
 Your data is stored with Google Firebase (Google Cloud). The servers may be outside Azerbaijan, for example in the European Union. Only you can read your data; our security rules prevent other users from accessing it, and photos are never public.

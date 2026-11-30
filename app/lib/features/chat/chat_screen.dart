@@ -15,6 +15,7 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
+import 'assistant_proxy.dart';
 import '../emergency/emergency_config.dart';
 import '../home_profile/home_profile.dart';
 
@@ -89,12 +90,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
     try {
       ref.read(analyticsProvider).log('chat_message_sent');
-      final res = await ref.read(callablesProvider).call('askHomeSafe', {
-        'homeId': ref.read(homeProfileProvider).id,
-        'message': text,
-        'language': ref.read(settingsProvider).language,
-        if (photo != null) 'photo': {'mimeType': 'image/jpeg', 'data': base64Encode(photo)},
-      });
+      final res = browserEdition
+          ? await ref.read(assistantProxyProvider).ask(text, photoBase64: photo == null ? null : base64Encode(photo))
+          : await ref.read(callablesProvider).call('askHomeSafe', {
+              'homeId': ref.read(homeProfileProvider).id,
+              'message': text,
+              'language': ref.read(settingsProvider).language,
+              if (photo != null) 'photo': {'mimeType': 'image/jpeg', 'data': base64Encode(photo)},
+            });
       if (!mounted) return;
       if (res['emergency'] == true) {
         // Server caught something the client list missed.
@@ -104,6 +107,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         setState(() => _messages.add(_Message(_Role.assistant, res['answer'] as String? ?? '',
             mentionsEmergency: res['mentionsEmergency'] == true)));
       }
+    } on AssistantException catch (e) {
+      setState(() => _messages.add(_Message(_Role.system,
+          e.code == 'resource-exhausted' ? l.chatRateLimited : l.chatAssistantUnavailable)));
     } on FirebaseFunctionsException catch (e) {
       setState(() => _messages.add(
           _Message(_Role.system, switch (e.code) {
@@ -134,6 +140,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final user = ref.watch(currentUserProvider);
+    // Browser version: no account; the assistant needs its proxy configured.
+    final hasAccess = browserEdition ? ref.read(assistantProxyProvider).available : user != null;
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -145,8 +153,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             child: NoticeBanner(text: l.chatNotice),
           ),
           Expanded(
-            child: user == null
-                ? const AccountRequiredView()
+            child: !hasAccess
+                ? (browserEdition
+                    ? UnavailableView(message: l.chatComingSoon, icon: Icons.forum_outlined)
+                    : const AccountRequiredView())
                 : ListView(
                     controller: _scroll,
                     padding: const EdgeInsets.all(16),
@@ -183,7 +193,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     ],
                   ),
           ),
-          if (user != null) ...[
+          if (hasAccess) ...[
             if (_photo != null)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),

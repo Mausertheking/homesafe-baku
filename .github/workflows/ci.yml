@@ -31,6 +31,8 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
+      - name: Browser version (public web link)
+        run: flutter test --dart-define=BROWSER_EDITION=true test/browser_edition_test.dart
 
   functions:
     name: Cloud Functions (types + unit tests)

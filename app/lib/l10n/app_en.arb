@@ -1126,16 +1126,100 @@
   "@settingsLegal": {
     "description": "settingsLegal"
   },
-  "demoBanner": "Online demo: the emergency screen, safety checks, history and Your rights work here. Accounts, the evidence log, letters, reports and the AI assistant need the HomeSafe server and are switched off.",
-  "@demoBanner": {
-    "description": "demoBanner"
-  },
   "demoFeatureOff": "This feature needs the HomeSafe server, so it is switched off in the online demo.",
   "@demoFeatureOff": {
     "description": "demoFeatureOff"
   },
-  "demoAccount": "Online demo: no account needed",
-  "@demoAccount": {
-    "description": "demoAccount"
+  "evidenceFingerprinted": "Fingerprinted",
+  "@evidenceFingerprinted": {
+    "description": "evidenceFingerprinted"
+  },
+  "evidenceDeviceHint": "This device recorded the time and a SHA-256 fingerprint of this item. Any later change would not match.",
+  "@evidenceDeviceHint": {
+    "description": "evidenceDeviceHint"
+  },
+  "browserStorageNotice": "Saved only in this browser. Nothing is uploaded.",
+  "@browserStorageNotice": {
+    "description": "browserStorageNotice"
+  },
+  "browserAccount": "Browser version: no account needed. Your data stays in this browser.",
+  "@browserAccount": {
+    "description": "browserAccount"
+  },
+  "settingsExportBrowser": "Download all my data",
+  "@settingsExportBrowser": {
+    "description": "settingsExportBrowser"
+  },
+  "settingsDeleteBrowser": "Delete all data in this browser",
+  "@settingsDeleteBrowser": {
+    "description": "settingsDeleteBrowser"
+  },
+  "settingsDeleteBrowserBody": "This removes your home profile, check history, evidence, photos and letters from this browser. It cannot be undone.",
+  "@settingsDeleteBrowserBody": {
+    "description": "settingsDeleteBrowserBody"
+  },
+  "chatComingSoon": "The AI assistant is being connected. Please check back soon.",
+  "@chatComingSoon": {
+    "description": "chatComingSoon"
+  },
+  "showcaseTagline": "A home-safety companion for families in Baku: gas heaters, carbon monoxide, damp and mold.",
+  "@showcaseTagline": {
+    "description": "showcaseTagline"
+  },
+  "showcaseWhy": "Every winter, carbon monoxide from badly vented gas heaters and water heaters harms families in Azerbaijan. HomeSafe turns expert safety rules into quick checks anyone can do, and helps people document problems and ask for repairs.",
+  "@showcaseWhy": {
+    "description": "showcaseWhy"
+  },
+  "showcaseF1": "Safety checks",
+  "@showcaseF1": {
+    "description": "showcaseF1"
+  },
+  "showcaseF1Body": "32 expert-style rules turn simple answers into Urgent, Serious or Monitor, with clear next steps.",
+  "@showcaseF1Body": {
+    "description": "showcaseF1Body"
+  },
+  "showcaseF2": "Offline emergency screen",
+  "@showcaseF2": {
+    "description": "showcaseF2"
+  },
+  "showcaseF2Body": "One tap shows what to do and calls for help, even without internet.",
+  "@showcaseF2Body": {
+    "description": "showcaseF2Body"
+  },
+  "showcaseF3": "Evidence and letters",
+  "@showcaseF3": {
+    "description": "showcaseF3"
+  },
+  "showcaseF3Body": "Dated photos and notes with SHA-256 fingerprints, repair letters and PDF reports.",
+  "@showcaseF3Body": {
+    "description": "showcaseF3Body"
+  },
+  "showcaseF4": "Safe AI assistant",
+  "@showcaseF4": {
+    "description": "showcaseF4"
+  },
+  "showcaseF4Body": "Answers home-safety questions only, never sees emergencies, and keeps its key on the server.",
+  "@showcaseF4Body": {
+    "description": "showcaseF4Body"
+  },
+  "showcaseBuilt": "How it is built",
+  "@showcaseBuilt": {
+    "description": "showcaseBuilt"
+  },
+  "showcaseTry": "The app on the right is fully working. Try the gas check, or open it on your phone:",
+  "@showcaseTry": {
+    "description": "showcaseTry"
+  },
+  "showcasePrivacy": "Everything you enter stays in your browser.",
+  "@showcasePrivacy": {
+    "description": "showcasePrivacy"
+  },
+  "showcaseSource": "Source code on GitHub",
+  "@showcaseSource": {
+    "description": "showcaseSource"
+  },
+  "showcaseLanguages": "Azerbaijani · Russian · English",
+  "@showcaseLanguages": {
+    "description": "showcaseLanguages"
   }
 }

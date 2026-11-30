@@ -867,13 +867,88 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsLegal => 'Правовая информация';
 
   @override
-  String get demoBanner =>
-      'Онлайн-демо: здесь работают экстренный экран, проверки безопасности, история и «Ваши права». Аккаунты, журнал доказательств, письма, отчёты и ИИ-помощник требуют сервера HomeSafe и отключены.';
-
-  @override
   String get demoFeatureOff =>
       'Этой функции нужен сервер HomeSafe, поэтому в онлайн-демо она отключена.';
 
   @override
-  String get demoAccount => 'Онлайн-демо: аккаунт не нужен';
+  String get evidenceFingerprinted => 'Отпечаток снят';
+
+  @override
+  String get evidenceDeviceHint =>
+      'Это устройство записало время и отпечаток SHA-256 этой записи. Любое изменение не совпадёт.';
+
+  @override
+  String get browserStorageNotice =>
+      'Сохраняется только в этом браузере. Ничего не загружается.';
+
+  @override
+  String get browserAccount =>
+      'Версия для браузера: аккаунт не нужен. Ваши данные остаются в этом браузере.';
+
+  @override
+  String get settingsExportBrowser => 'Скачать все мои данные';
+
+  @override
+  String get settingsDeleteBrowser => 'Удалить все данные в этом браузере';
+
+  @override
+  String get settingsDeleteBrowserBody =>
+      'Будут удалены профиль жилья, история проверок, доказательства, фото и письма из этого браузера. Это нельзя отменить.';
+
+  @override
+  String get chatComingSoon =>
+      'ИИ-помощник подключается. Загляните чуть позже.';
+
+  @override
+  String get showcaseTagline =>
+      'Помощник по безопасности дома для семей в Баку: газовые обогреватели, угарный газ, сырость и плесень.';
+
+  @override
+  String get showcaseWhy =>
+      'Каждую зиму угарный газ от плохо вентилируемых газовых обогревателей и колонок вредит семьям в Азербайджане. HomeSafe превращает экспертные правила безопасности в быстрые проверки, доступные каждому, и помогает фиксировать проблемы и требовать ремонта.';
+
+  @override
+  String get showcaseF1 => 'Проверки безопасности';
+
+  @override
+  String get showcaseF1Body =>
+      '32 экспертных правила превращают простые ответы в «Срочно», «Серьёзно» или «Наблюдайте» с понятными шагами.';
+
+  @override
+  String get showcaseF2 => 'Экстренный экран без интернета';
+
+  @override
+  String get showcaseF2Body =>
+      'Одно касание показывает, что делать, и вызывает помощь даже без интернета.';
+
+  @override
+  String get showcaseF3 => 'Доказательства и письма';
+
+  @override
+  String get showcaseF3Body =>
+      'Фото и заметки с датой и отпечатком SHA-256, письма о ремонте и PDF-отчёты.';
+
+  @override
+  String get showcaseF4 => 'Безопасный ИИ-помощник';
+
+  @override
+  String get showcaseF4Body =>
+      'Отвечает только на вопросы о безопасности дома, не получает экстренные сообщения и хранит ключ на сервере.';
+
+  @override
+  String get showcaseBuilt => 'Как это сделано';
+
+  @override
+  String get showcaseTry =>
+      'Приложение справа полностью работает. Попробуйте проверку газа или откройте его на телефоне:';
+
+  @override
+  String get showcasePrivacy =>
+      'Всё, что вы вводите, остаётся в вашем браузере.';
+
+  @override
+  String get showcaseSource => 'Исходный код на GitHub';
+
+  @override
+  String get showcaseLanguages => 'Азербайджанский · Русский · Английский';
 }

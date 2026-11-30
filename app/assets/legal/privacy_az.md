@@ -30,6 +30,10 @@ Simptomlar barədə cavablar qanunla xüsusi qorunan sağlamlıq məlumatı ola 
 - Sui-istifadənin qarşısını almaq üçün köməkçidən nə vaxt istifadə edildiyini və mesajın uzunluğunu qeyd edirik, amma mesajın özünü heç vaxt qeyd etmirik.
 - Məlumatlarınızı satmırıq və reklam üçün istifadə etmirik.
 
+## Brauzer versiyası (veb keçid)
+
+HomeSafe-dən veb brauzerdə istifadə etsəniz, hesab yoxdur. Ev profiliniz, yoxlama tarixçəniz, sübutlarınız (şəkillər və qeydlər), məktublarınız və hesabatlarınız yalnız bu cihazdakı brauzerdə saxlanılır və heç vaxt yüklənmir. Barmaq izlərini və vaxtı cihazınız qeyd edir. Ayarlarda hər şeyi yükləyə və ya silə bilərsiniz. Sİ köməkçisindən istifadə etsəniz, mesajınız (və əlavə etdiyiniz şəkil) ev profiliniz və son yoxlama nəticənizlə birlikdə serverimiz vasitəsilə Google-un Gemini xidmətinə göndərilir; söhbəti saxlamırıq. Sui-istifadənin qarşısını almaq üçün sorğuları hər ziyarətçi üzrə gündəlik, internet ünvanınızdan yaradılmış qarışdırılmış kodla sayırıq (ünvanın özünü yox) və bu sayları iki gündən sonra silirik.
+
 ## Harada saxlanılır
 
 Məlumatlarınız Google Firebase-də (Google Cloud) saxlanılır. Serverlər Azərbaycandan kənarda, məsələn, Avropa İttifaqında ola bilər. Məlumatlarınızı yalnız siz oxuya bilərsiniz; təhlükəsizlik qaydalarımız digər istifadəçilərin onlara çıxışına imkan vermir, şəkillər heç vaxt ictimai olmur.

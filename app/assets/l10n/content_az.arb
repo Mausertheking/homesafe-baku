@@ -179,5 +179,7 @@
   "letter.pdf.title": "Məktub",
   "push.seasonal.title": "İstilik mövsümündə təhlükəsizlik",
   "push.seasonal.body": "CO siqnalizatorunu yoxlayın, ventilyasiya dəliklərini açıq saxlayın.",
-  "chat.off_topic": "Bağışlayın, mən yalnız evdə təhlükəsizlik mövzusunda kömək edə bilərəm: qaz, dəm qazı, rütubət və kif, təmir və mənzil hüquqlarınız. Zəhmət olmasa, bunlardan biri barədə soruşun."
+  "chat.off_topic": "Bağışlayın, mən yalnız evdə təhlükəsizlik mövzusunda kömək edə bilərəm: qaz, dəm qazı, rütubət və kif, təmir və mənzil hüquqlarınız. Zəhmət olmasa, bunlardan biri barədə soruşun.",
+  "report.footer_device": "Barmaq izləri necə işləyir: qeyd saxlananda bu cihaz vaxtı yazıb və SHA-256 barmaq izi hesablayıb. Şəkil üçün barmaq izi şəkil faylından, qeydlər, simptomlar, yoxlama nəticələri və məktublar üçün isə qeydin identifikatorundan, növündən və mətnindən hesablanır. Şəkil və ya mətn hər hansı şəkildə dəyişdirilsə, barmaq izi artıq uyğun gəlmir. Tam HomeSafe tətbiqində vaxtı server yazır və bu, daha güclü sübutdur.",
+  "report.field.recorded_device": "Bu cihazda qeyd olunub"
 }

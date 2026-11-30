@@ -872,13 +872,87 @@ class AppLocalizationsAz extends AppLocalizations {
   String get settingsLegal => 'Hüquqi';
 
   @override
-  String get demoBanner =>
-      'Onlayn demo: təcili ekran, təhlükəsizlik yoxlamaları, tarixçə və Hüquqlarınız burada işləyir. Hesablar, sübut jurnalı, məktublar, hesabatlar və Sİ köməkçisi HomeSafe serveri tələb edir və söndürülüb.';
-
-  @override
   String get demoFeatureOff =>
       'Bu funksiya HomeSafe serveri tələb edir, ona görə onlayn demoda söndürülüb.';
 
   @override
-  String get demoAccount => 'Onlayn demo: hesab lazım deyil';
+  String get evidenceFingerprinted => 'Barmaq izi alınıb';
+
+  @override
+  String get evidenceDeviceHint =>
+      'Bu cihaz qeydin vaxtını və SHA-256 barmaq izini yazıb. Sonradan edilən hər dəyişiklik uyğun gəlməz.';
+
+  @override
+  String get browserStorageNotice =>
+      'Yalnız bu brauzerdə saxlanılır. Heç nə yüklənmir.';
+
+  @override
+  String get browserAccount =>
+      'Brauzer versiyası: hesab lazım deyil. Məlumatlarınız bu brauzerdə qalır.';
+
+  @override
+  String get settingsExportBrowser => 'Bütün məlumatlarımı yüklə';
+
+  @override
+  String get settingsDeleteBrowser => 'Bu brauzerdəki bütün məlumatları sil';
+
+  @override
+  String get settingsDeleteBrowserBody =>
+      'Bu, ev profilinizi, yoxlama tarixçəsini, sübutları, şəkilləri və məktubları bu brauzerdən silir. Geri qaytarmaq olmaz.';
+
+  @override
+  String get chatComingSoon =>
+      'Sİ köməkçisi qoşulur. Bir az sonra yenidən baxın.';
+
+  @override
+  String get showcaseTagline =>
+      'Bakıda ailələr üçün ev təhlükəsizliyi köməkçisi: qaz qızdırıcıları, dəm qazı, rütubət və kif.';
+
+  @override
+  String get showcaseWhy =>
+      'Hər qış pis havalandırılan qaz qızdırıcıları və su qızdırıcılarından çıxan dəm qazı Azərbaycanda ailələrə zərər verir. HomeSafe ekspert təhlükəsizlik qaydalarını hər kəsin edə biləcəyi sürətli yoxlamalara çevirir, problemləri sənədləşdirməyə və təmir tələb etməyə kömək edir.';
+
+  @override
+  String get showcaseF1 => 'Təhlükəsizlik yoxlamaları';
+
+  @override
+  String get showcaseF1Body =>
+      '32 ekspert qaydası sadə cavabları Təcili, Ciddi və ya Nəzarət nəticəsinə və aydın addımlara çevirir.';
+
+  @override
+  String get showcaseF2 => 'İnternetsiz təcili ekran';
+
+  @override
+  String get showcaseF2Body =>
+      'Bir toxunuş nə etməli olduğunuzu göstərir və internetsiz belə kömək çağırır.';
+
+  @override
+  String get showcaseF3 => 'Sübutlar və məktublar';
+
+  @override
+  String get showcaseF3Body =>
+      'SHA-256 barmaq izli tarixli şəkillər və qeydlər, təmir məktubları və PDF hesabatlar.';
+
+  @override
+  String get showcaseF4 => 'Təhlükəsiz Sİ köməkçisi';
+
+  @override
+  String get showcaseF4Body =>
+      'Yalnız ev təhlükəsizliyi suallarını cavablandırır, təcili mesajları görmür və açarını serverdə saxlayır.';
+
+  @override
+  String get showcaseBuilt => 'Necə qurulub';
+
+  @override
+  String get showcaseTry =>
+      'Sağdakı tətbiq tam işləyir. Qaz yoxlamasını sınayın və ya telefonunuzda açın:';
+
+  @override
+  String get showcasePrivacy => 'Daxil etdiyiniz hər şey brauzerinizdə qalır.';
+
+  @override
+  String get showcaseSource => 'GitHub-da mənbə kodu';
+
+  @override
+  String get showcaseLanguages => 'Azərbaycanca · Rusca · İngiliscə';
 }

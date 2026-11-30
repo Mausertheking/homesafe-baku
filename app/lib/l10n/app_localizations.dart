@@ -1708,23 +1708,149 @@ abstract class AppLocalizations {
   /// **'Legal'**
   String get settingsLegal;
 
-  /// demoBanner
-  ///
-  /// In en, this message translates to:
-  /// **'Online demo: the emergency screen, safety checks, history and Your rights work here. Accounts, the evidence log, letters, reports and the AI assistant need the HomeSafe server and are switched off.'**
-  String get demoBanner;
-
   /// demoFeatureOff
   ///
   /// In en, this message translates to:
   /// **'This feature needs the HomeSafe server, so it is switched off in the online demo.'**
   String get demoFeatureOff;
 
-  /// demoAccount
+  /// evidenceFingerprinted
   ///
   /// In en, this message translates to:
-  /// **'Online demo: no account needed'**
-  String get demoAccount;
+  /// **'Fingerprinted'**
+  String get evidenceFingerprinted;
+
+  /// evidenceDeviceHint
+  ///
+  /// In en, this message translates to:
+  /// **'This device recorded the time and a SHA-256 fingerprint of this item. Any later change would not match.'**
+  String get evidenceDeviceHint;
+
+  /// browserStorageNotice
+  ///
+  /// In en, this message translates to:
+  /// **'Saved only in this browser. Nothing is uploaded.'**
+  String get browserStorageNotice;
+
+  /// browserAccount
+  ///
+  /// In en, this message translates to:
+  /// **'Browser version: no account needed. Your data stays in this browser.'**
+  String get browserAccount;
+
+  /// settingsExportBrowser
+  ///
+  /// In en, this message translates to:
+  /// **'Download all my data'**
+  String get settingsExportBrowser;
+
+  /// settingsDeleteBrowser
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data in this browser'**
+  String get settingsDeleteBrowser;
+
+  /// settingsDeleteBrowserBody
+  ///
+  /// In en, this message translates to:
+  /// **'This removes your home profile, check history, evidence, photos and letters from this browser. It cannot be undone.'**
+  String get settingsDeleteBrowserBody;
+
+  /// chatComingSoon
+  ///
+  /// In en, this message translates to:
+  /// **'The AI assistant is being connected. Please check back soon.'**
+  String get chatComingSoon;
+
+  /// showcaseTagline
+  ///
+  /// In en, this message translates to:
+  /// **'A home-safety companion for families in Baku: gas heaters, carbon monoxide, damp and mold.'**
+  String get showcaseTagline;
+
+  /// showcaseWhy
+  ///
+  /// In en, this message translates to:
+  /// **'Every winter, carbon monoxide from badly vented gas heaters and water heaters harms families in Azerbaijan. HomeSafe turns expert safety rules into quick checks anyone can do, and helps people document problems and ask for repairs.'**
+  String get showcaseWhy;
+
+  /// showcaseF1
+  ///
+  /// In en, this message translates to:
+  /// **'Safety checks'**
+  String get showcaseF1;
+
+  /// showcaseF1Body
+  ///
+  /// In en, this message translates to:
+  /// **'32 expert-style rules turn simple answers into Urgent, Serious or Monitor, with clear next steps.'**
+  String get showcaseF1Body;
+
+  /// showcaseF2
+  ///
+  /// In en, this message translates to:
+  /// **'Offline emergency screen'**
+  String get showcaseF2;
+
+  /// showcaseF2Body
+  ///
+  /// In en, this message translates to:
+  /// **'One tap shows what to do and calls for help, even without internet.'**
+  String get showcaseF2Body;
+
+  /// showcaseF3
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence and letters'**
+  String get showcaseF3;
+
+  /// showcaseF3Body
+  ///
+  /// In en, this message translates to:
+  /// **'Dated photos and notes with SHA-256 fingerprints, repair letters and PDF reports.'**
+  String get showcaseF3Body;
+
+  /// showcaseF4
+  ///
+  /// In en, this message translates to:
+  /// **'Safe AI assistant'**
+  String get showcaseF4;
+
+  /// showcaseF4Body
+  ///
+  /// In en, this message translates to:
+  /// **'Answers home-safety questions only, never sees emergencies, and keeps its key on the server.'**
+  String get showcaseF4Body;
+
+  /// showcaseBuilt
+  ///
+  /// In en, this message translates to:
+  /// **'How it is built'**
+  String get showcaseBuilt;
+
+  /// showcaseTry
+  ///
+  /// In en, this message translates to:
+  /// **'The app on the right is fully working. Try the gas check, or open it on your phone:'**
+  String get showcaseTry;
+
+  /// showcasePrivacy
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you enter stays in your browser.'**
+  String get showcasePrivacy;
+
+  /// showcaseSource
+  ///
+  /// In en, this message translates to:
+  /// **'Source code on GitHub'**
+  String get showcaseSource;
+
+  /// showcaseLanguages
+  ///
+  /// In en, this message translates to:
+  /// **'Azerbaijani · Russian · English'**
+  String get showcaseLanguages;
 }
 
 class _AppLocalizationsDelegate

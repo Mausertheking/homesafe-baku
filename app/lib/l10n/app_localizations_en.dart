@@ -872,13 +872,87 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLegal => 'Legal';
 
   @override
-  String get demoBanner =>
-      'Online demo: the emergency screen, safety checks, history and Your rights work here. Accounts, the evidence log, letters, reports and the AI assistant need the HomeSafe server and are switched off.';
-
-  @override
   String get demoFeatureOff =>
       'This feature needs the HomeSafe server, so it is switched off in the online demo.';
 
   @override
-  String get demoAccount => 'Online demo: no account needed';
+  String get evidenceFingerprinted => 'Fingerprinted';
+
+  @override
+  String get evidenceDeviceHint =>
+      'This device recorded the time and a SHA-256 fingerprint of this item. Any later change would not match.';
+
+  @override
+  String get browserStorageNotice =>
+      'Saved only in this browser. Nothing is uploaded.';
+
+  @override
+  String get browserAccount =>
+      'Browser version: no account needed. Your data stays in this browser.';
+
+  @override
+  String get settingsExportBrowser => 'Download all my data';
+
+  @override
+  String get settingsDeleteBrowser => 'Delete all data in this browser';
+
+  @override
+  String get settingsDeleteBrowserBody =>
+      'This removes your home profile, check history, evidence, photos and letters from this browser. It cannot be undone.';
+
+  @override
+  String get chatComingSoon =>
+      'The AI assistant is being connected. Please check back soon.';
+
+  @override
+  String get showcaseTagline =>
+      'A home-safety companion for families in Baku: gas heaters, carbon monoxide, damp and mold.';
+
+  @override
+  String get showcaseWhy =>
+      'Every winter, carbon monoxide from badly vented gas heaters and water heaters harms families in Azerbaijan. HomeSafe turns expert safety rules into quick checks anyone can do, and helps people document problems and ask for repairs.';
+
+  @override
+  String get showcaseF1 => 'Safety checks';
+
+  @override
+  String get showcaseF1Body =>
+      '32 expert-style rules turn simple answers into Urgent, Serious or Monitor, with clear next steps.';
+
+  @override
+  String get showcaseF2 => 'Offline emergency screen';
+
+  @override
+  String get showcaseF2Body =>
+      'One tap shows what to do and calls for help, even without internet.';
+
+  @override
+  String get showcaseF3 => 'Evidence and letters';
+
+  @override
+  String get showcaseF3Body =>
+      'Dated photos and notes with SHA-256 fingerprints, repair letters and PDF reports.';
+
+  @override
+  String get showcaseF4 => 'Safe AI assistant';
+
+  @override
+  String get showcaseF4Body =>
+      'Answers home-safety questions only, never sees emergencies, and keeps its key on the server.';
+
+  @override
+  String get showcaseBuilt => 'How it is built';
+
+  @override
+  String get showcaseTry =>
+      'The app on the right is fully working. Try the gas check, or open it on your phone:';
+
+  @override
+  String get showcasePrivacy => 'Everything you enter stays in your browser.';
+
+  @override
+  String get showcaseSource => 'Source code on GitHub';
+
+  @override
+  String get showcaseLanguages => 'Azerbaijani · Russian · English';
 }

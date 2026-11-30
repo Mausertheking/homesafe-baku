@@ -7,7 +7,9 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../core/firebase_bootstrap.dart';
 import '../auth/auth_service.dart';
+import '../../core/demo.dart';
 import '../home_profile/home_profile.dart';
+import 'local_evidence_repository.dart';
 
 enum EvidenceType { photo, note, symptom, check, letter }
 
@@ -23,6 +25,7 @@ class EvidenceItem {
     this.createdAt,
     this.checkId,
     this.letterId,
+    this.onDevice = false,
   });
 
   final String id;
@@ -38,6 +41,10 @@ class EvidenceItem {
   final DateTime? createdAt;
   final String? checkId;
   final String? letterId;
+
+  /// Browser edition: time and fingerprint were recorded by this device, not
+  /// by the server (the UI says so).
+  final bool onDevice;
 
   bool get verified => sha256 != null && serverTime != null;
 
@@ -63,8 +70,20 @@ class EvidenceItem {
 
 class NotSignedInException implements Exception {}
 
-class EvidenceRepository {
-  EvidenceRepository(this._ref);
+/// The evidence log. Two versions: [CloudEvidenceRepository] (full app,
+/// server-side hashing) and [LocalEvidenceRepository] (browser edition,
+/// stored and fingerprinted in the visitor's browser).
+abstract class EvidenceRepository {
+  Stream<List<EvidenceItem>> watch();
+  Future<String> addText(EvidenceType type, String text, {String? checkId, String? letterId});
+  Future<String> addPhoto(XFile photo, {String caption = ''});
+  Future<void> markDeleted(String itemId);
+  Future<Uint8List?> photoBytes(String storagePath);
+}
+
+/// Full app: Firestore + private Cloud Storage, hashed by onEvidenceCreated.
+class CloudEvidenceRepository implements EvidenceRepository {
+  CloudEvidenceRepository(this._ref);
   final Ref _ref;
 
   ({String uid, String homeId}) _owner() {
@@ -76,6 +95,7 @@ class EvidenceRepository {
   CollectionReference<Map<String, dynamic>> _collection(String uid, String homeId) =>
       FirebaseFirestore.instance.collection('users/$uid/homes/$homeId/evidence');
 
+  @override
   Stream<List<EvidenceItem>> watch() {
     final o = _owner();
     return _collection(o.uid, o.homeId)
@@ -85,7 +105,8 @@ class EvidenceRepository {
   }
 
   /// Notes and symptoms. Works offline (queued by Firestore).
-  Future<String> addText(EvidenceType type, String text, {String? checkId}) async {
+  @override
+  Future<String> addText(EvidenceType type, String text, {String? checkId, String? letterId}) async {
     assert(type != EvidenceType.photo && type != EvidenceType.letter); // Letters: server only.
     final o = _owner();
     final doc = _collection(o.uid, o.homeId).doc();
@@ -102,6 +123,7 @@ class EvidenceRepository {
 
   /// Uploads the photo to the user's private Storage path FIRST, then creates
   /// the evidence document, so the hashing function always finds the file.
+  @override
   Future<String> addPhoto(XFile photo, {String caption = ''}) async {
     final o = _owner();
     await _ensureHome(o.uid, o.homeId);
@@ -120,6 +142,7 @@ class EvidenceRepository {
   }
 
   /// Evidence is never edited. "Delete" only hides it (rules enforce this).
+  @override
   Future<void> markDeleted(String itemId) async {
     final o = _owner();
     await _collection(o.uid, o.homeId).doc(itemId).update({
@@ -129,6 +152,7 @@ class EvidenceRepository {
   }
 
   /// Photos are read through Storage security rules (no public download URLs).
+  @override
   Future<Uint8List?> photoBytes(String storagePath) =>
       FirebaseStorage.instance.ref(storagePath).getData(15 * 1024 * 1024);
 
@@ -142,10 +166,11 @@ class EvidenceRepository {
   }
 }
 
-final evidenceRepositoryProvider = Provider<EvidenceRepository>(EvidenceRepository.new);
+final evidenceRepositoryProvider = Provider<EvidenceRepository>(
+    (ref) => browserEdition ? LocalEvidenceRepository(ref) : CloudEvidenceRepository(ref));
 
 final evidenceStreamProvider = StreamProvider.autoDispose<List<EvidenceItem>>((ref) {
-  ref.watch(currentUserProvider);
+  if (!browserEdition) ref.watch(currentUserProvider);
   ref.watch(homeProfileProvider.select((p) => p.id));
   return ref.watch(evidenceRepositoryProvider).watch();
 });

@@ -1,0 +1,127 @@
+{
+  "_comment": "DRAFT letter templates (no legal claims). Single source for the server (functions/src/letterTemplates.ts) and the browser edition (app/lib/features/letters/letter_templates.dart). TODO(lawyer): review wording in all three languages.",
+  "body": {
+    "en": "To: {{recipient}}\nFrom: {{name}}\nAddress: {{address}}\nDate: {{date}}\n\nSubject: {{subject}}\n\nHello,\n\nI am writing about a problem at the address above. {{problem}}\n\nWhat I have noticed: {{description}}\n{{sinceLine}}\n\n{{request}}\n\nI am keeping a dated record of this problem, with photos and notes.\n\nPlease reply in writing and let me know when this will be done.\n\nKind regards,\n{{name}}",
+    "az": "Kimə: {{recipient}}\nKimdən: {{name}}\nÜnvan: {{address}}\nTarix: {{date}}\n\nMövzu: {{subject}}\n\nSalam,\n\nYuxarıdakı ünvandakı problemlə bağlı müraciət edirəm. {{problem}}\n\nMüşahidə etdiklərim: {{description}}\n{{sinceLine}}\n\n{{request}}\n\nBu problemi şəkillər və qeydlərlə, tarixləri ilə birlikdə qeyd edirəm.\n\nXahiş edirəm, yazılı cavab verəsiniz və bunun nə vaxt ediləcəyini bildirəsiniz.\n\nHörmətlə,\n{{name}}",
+    "ru": "Кому: {{recipient}}\nОт: {{name}}\nАдрес: {{address}}\nДата: {{date}}\n\nТема: {{subject}}\n\nЗдравствуйте,\n\nПишу по поводу проблемы по указанному адресу. {{problem}}\n\nЧто я заметил(а): {{description}}\n{{sinceLine}}\n\n{{request}}\n\nЯ веду записи об этой проблеме с датами, фотографиями и заметками.\n\nПрошу ответить письменно и сообщить, когда это будет сделано.\n\nС уважением,\n{{name}}"
+  },
+  "sinceLine": {
+    "en": "The problem started: {{since}}",
+    "az": "Problem başlayıb: {{since}}",
+    "ru": "Проблема началась: {{since}}"
+  },
+  "recipients": {
+    "landlord": {
+      "en": "Landlord",
+      "az": "Ev sahibi",
+      "ru": "Арендодатель"
+    },
+    "building_manager": {
+      "en": "Building manager",
+      "az": "Bina idarəsi",
+      "ru": "Управление домом"
+    },
+    "azerigaz": {
+      "en": "Azerigaz",
+      "az": "Azəriqaz",
+      "ru": "Азеригаз"
+    },
+    "other": {
+      "en": "To whom it may concern",
+      "az": "Aidiyyəti üzrə",
+      "ru": "По месту требования"
+    }
+  },
+  "templates": {
+    "gas_heater": {
+      "reviewed": false,
+      "subject": {
+        "en": "Request to inspect and repair a gas heater",
+        "az": "Qaz qızdırıcısının yoxlanılması və təmiri xahişi",
+        "ru": "Просьба проверить и отремонтировать газовый обогреватель"
+      },
+      "problem": {
+        "en": "There is a problem with the gas heater.",
+        "az": "Qaz qızdırıcısında problem var.",
+        "ru": "Есть проблема с газовым обогревателем."
+      },
+      "request": {
+        "en": "Please arrange for a qualified gas professional to inspect and repair the gas heater as soon as possible.",
+        "az": "Xahiş edirəm, qaz qızdırıcısının ixtisaslı qaz ustası tərəfindən mümkün qədər tez yoxlanılmasını və təmirini təşkil edəsiniz.",
+        "ru": "Прошу как можно скорее организовать проверку и ремонт газового обогревателя квалифицированным газовым мастером."
+      }
+    },
+    "co_alarm_missing": {
+      "reviewed": false,
+      "subject": {
+        "en": "Request for a carbon monoxide alarm",
+        "az": "Dəm qazı siqnalizatoru xahişi",
+        "ru": "Просьба установить датчик угарного газа"
+      },
+      "problem": {
+        "en": "The home has gas appliances but no working carbon monoxide (CO) alarm.",
+        "az": "Evdə qaz cihazları var, amma işləyən dəm qazı (CO) siqnalizatoru yoxdur.",
+        "ru": "В жилье есть газовые приборы, но нет рабочего датчика угарного газа (CO)."
+      },
+      "request": {
+        "en": "Please install a working carbon monoxide alarm near the gas appliances and the bedrooms.",
+        "az": "Xahiş edirəm, qaz cihazlarının və yataq otaqlarının yaxınlığında işləyən dəm qazı siqnalizatoru quraşdırasınız.",
+        "ru": "Прошу установить рабочий датчик угарного газа рядом с газовыми приборами и спальнями."
+      }
+    },
+    "damp_mold": {
+      "reviewed": false,
+      "subject": {
+        "en": "Request to fix damp and mold",
+        "az": "Rütubətin və kifin aradan qaldırılması xahişi",
+        "ru": "Просьба устранить сырость и плесень"
+      },
+      "problem": {
+        "en": "There is damp and mold in the home.",
+        "az": "Evdə rütubət və kif var.",
+        "ru": "В жилье сырость и плесень."
+      },
+      "request": {
+        "en": "Please inspect the home, find the cause of the damp and mold, fix it, and repair the damage.",
+        "az": "Xahiş edirəm, evi yoxlayasınız, rütubətin və kifin səbəbini tapıb aradan qaldırasınız və zədələri təmir edəsiniz.",
+        "ru": "Прошу осмотреть жильё, найти и устранить причину сырости и плесени и отремонтировать повреждения."
+      }
+    },
+    "leak": {
+      "reviewed": false,
+      "subject": {
+        "en": "Request to repair a leak",
+        "az": "Sızmanın təmiri xahişi",
+        "ru": "Просьба устранить протечку"
+      },
+      "problem": {
+        "en": "There is a water leak.",
+        "az": "Su sızması var.",
+        "ru": "Есть протечка воды."
+      },
+      "request": {
+        "en": "Please find and repair the leak as soon as possible, and repair any damage it has caused.",
+        "az": "Xahiş edirəm, sızmanı mümkün qədər tez tapıb təmir edəsiniz və onun vurduğu zədələri aradan qaldırasınız.",
+        "ru": "Прошу как можно скорее найти и устранить протечку и отремонтировать причинённые ею повреждения."
+      }
+    },
+    "other": {
+      "reviewed": false,
+      "subject": {
+        "en": "Request for a repair",
+        "az": "Təmir xahişi",
+        "ru": "Просьба о ремонте"
+      },
+      "problem": {
+        "en": "There is a problem that needs attention.",
+        "az": "Diqqət tələb edən problem var.",
+        "ru": "Есть проблема, требующая внимания."
+      },
+      "request": {
+        "en": "Please inspect and repair this problem as soon as possible.",
+        "az": "Xahiş edirəm, bu problemi mümkün qədər tez yoxlayıb təmir edəsiniz.",
+        "ru": "Прошу как можно скорее осмотреть и устранить эту проблему."
+      }
+    }
+  }
+}

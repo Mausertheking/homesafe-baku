@@ -1109,5 +1109,57 @@
   "signInAgree": "By creating an account you agree to the Terms of use and the Privacy policy.",
   "@signInAgree": {
     "description": "signInAgree"
+  },
+  "settingsAccount": "Account",
+  "@settingsAccount": {
+    "description": "settingsAccount"
+  },
+  "settingsApp": "App",
+  "@settingsApp": {
+    "description": "settingsApp"
+  },
+  "settingsYourData": "Your data",
+  "@settingsYourData": {
+    "description": "settingsYourData"
+  },
+  "settingsLegal": "Legal",
+  "@settingsLegal": {
+    "description": "settingsLegal"
+  },
+  "demoFeatureOff": "This feature needs the HomeSafe server, so it is switched off in the online demo.",
+  "@demoFeatureOff": {
+    "description": "demoFeatureOff"
+  },
+  "evidenceFingerprinted": "Fingerprinted",
+  "@evidenceFingerprinted": {
+    "description": "evidenceFingerprinted"
+  },
+  "evidenceDeviceHint": "This device recorded the time and a SHA-256 fingerprint of this item. Any later change would not match.",
+  "@evidenceDeviceHint": {
+    "description": "evidenceDeviceHint"
+  },
+  "browserStorageNotice": "Saved only in this browser. Nothing is uploaded.",
+  "@browserStorageNotice": {
+    "description": "browserStorageNotice"
+  },
+  "browserAccount": "Browser version: no account needed. Your data stays in this browser.",
+  "@browserAccount": {
+    "description": "browserAccount"
+  },
+  "settingsExportBrowser": "Download all my data",
+  "@settingsExportBrowser": {
+    "description": "settingsExportBrowser"
+  },
+  "settingsDeleteBrowser": "Delete all data in this browser",
+  "@settingsDeleteBrowser": {
+    "description": "settingsDeleteBrowser"
+  },
+  "settingsDeleteBrowserBody": "This removes your home profile, check history, evidence, photos and letters from this browser. It cannot be undone.",
+  "@settingsDeleteBrowserBody": {
+    "description": "settingsDeleteBrowserBody"
+  },
+  "chatComingSoon": "The AI assistant is being connected. Please check back soon.",
+  "@chatComingSoon": {
+    "description": "chatComingSoon"
   }
 }

@@ -263,5 +263,18 @@
   "rightsDraftBadge": "Qaralama",
   "rightsSources": "Mənbələr",
   "legalDocDraft": "Qaralama: bu mətn istifadəyə verilməzdən əvvəl hüquqşünas tərəfindən yekunlaşdırılacaq.",
-  "signInAgree": "Hesab yaratmaqla İstifadə şərtləri və Məxfilik siyasəti ilə razılaşırsınız."
+  "signInAgree": "Hesab yaratmaqla İstifadə şərtləri və Məxfilik siyasəti ilə razılaşırsınız.",
+  "settingsAccount": "Hesab",
+  "settingsApp": "Tətbiq",
+  "settingsYourData": "Məlumatlarınız",
+  "settingsLegal": "Hüquqi",
+  "demoFeatureOff": "Bu funksiya HomeSafe serveri tələb edir, ona görə onlayn demoda söndürülüb.",
+  "evidenceFingerprinted": "Barmaq izi alınıb",
+  "evidenceDeviceHint": "Bu cihaz qeydin vaxtını və SHA-256 barmaq izini yazıb. Sonradan edilən hər dəyişiklik uyğun gəlməz.",
+  "browserStorageNotice": "Yalnız bu brauzerdə saxlanılır. Heç nə yüklənmir.",
+  "browserAccount": "Brauzer versiyası: hesab lazım deyil. Məlumatlarınız bu brauzerdə qalır.",
+  "settingsExportBrowser": "Bütün məlumatlarımı yüklə",
+  "settingsDeleteBrowser": "Bu brauzerdəki bütün məlumatları sil",
+  "settingsDeleteBrowserBody": "Bu, ev profilinizi, yoxlama tarixçəsini, sübutları, şəkilləri və məktubları bu brauzerdən silir. Geri qaytarmaq olmaz.",
+  "chatComingSoon": "Sİ köməkçisi qoşulur. Bir az sonra yenidən baxın."
 }

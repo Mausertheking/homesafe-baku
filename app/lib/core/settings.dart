@@ -1,3 +1,5 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -46,11 +48,19 @@ class SettingsController extends Notifier<AppSettings> {
     final prefs = ref.watch(sharedPreferencesProvider);
     final lang = prefs.getString(_kLanguage);
     return AppSettings(
-      language: supportedLanguages.contains(lang) ? lang! : 'az',
+      language: supportedLanguages.contains(lang) ? lang! : _defaultLanguage(),
       onboardingDone: prefs.getBool(_kOnboarding) ?? false,
       guestMode: prefs.getBool(_kGuest) ?? demoMode,
       notificationsEnabled: prefs.getBool(_kNotifications) ?? true,
     );
+  }
+
+  /// Azerbaijani by default. The public browser version follows the visitor's
+  /// browser language instead (a reviewer abroad gets English).
+  static String _defaultLanguage() {
+    if (!browserEdition) return 'az';
+    final code = PlatformDispatcher.instance.locale.languageCode;
+    return supportedLanguages.contains(code) ? code : 'en';
   }
 
   Future<void> setLanguage(String language) async {

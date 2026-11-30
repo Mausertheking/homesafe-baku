@@ -26,7 +26,7 @@ class _CheckResultScreenState extends ConsumerState<CheckResultScreen> {
   bool _saved = false;
 
   bool _requireAccount() {
-    if (ref.read(currentUserProvider) != null) return true;
+    if (browserEdition || ref.read(currentUserProvider) != null) return true;
     final l = AppLocalizations.of(context);
     if (demoMode) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.demoFeatureOff)));

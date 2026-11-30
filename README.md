@@ -2,7 +2,7 @@
 
 A mobile app (Flutter, iOS and Android) that helps people in Baku find and deal with home hazards (gas heaters, carbon monoxide, damp and mold), document problems with tamper-evident evidence, write repair letters, read reviewed legal information, and ask an AI assistant.
 
-**Live web demo:** https://mausertheking.github.io/homesafe-baku/ (open it on a phone for the real feel). The demo runs without a server: the emergency screen, both safety checks, check history, Your rights, the legal pages and all three languages work; accounts, the evidence log, letters, reports and the AI assistant are switched off there. It is rebuilt automatically on every push to `main` (`.github/workflows/demo.yml`, built with `--dart-define=DEMO=true`).
+**Live web app:** https://mausertheking.github.io/homesafe-baku/ (works on a phone or a computer; on a wide screen it shows the project next to the app in a phone frame). This is the **browser version**: no account, and everything a visitor creates (home profile, checks, evidence with SHA-256 fingerprints, letters, PDF reports) is stored only in their own browser (IndexedDB). The AI assistant goes through a small Supabase Edge Function (`supabase/functions/homesafe-ask`) that holds the Gemini key, blocks emergency messages, refuses off-topic requests, only accepts calls from this site, and limits use per visitor and per day. Built by `.github/workflows/demo.yml` with `--dart-define=BROWSER_EDITION=true` on every push to `main`.
 
 > **Status:** feature-complete MVP, not launch-ready. The legal texts are written as **drafts** and every hazard rule, letter template and emergency number is still waiting for expert review (see "Before launch" below).
 

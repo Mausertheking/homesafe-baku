@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router.dart';
+import 'core/showcase.dart';
 import 'core/settings.dart';
 import 'core/theme.dart';
 import 'features/checks/rules_repository.dart';
@@ -34,6 +35,8 @@ class HomeSafeApp extends ConsumerWidget {
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
       themeMode: ThemeMode.system,
+      // Wide browser windows: project story + the app in a phone frame.
+      builder: (context, child) => ShowcaseFrame(child: child ?? const SizedBox()),
     );
   }
 }

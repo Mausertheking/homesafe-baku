@@ -23,12 +23,13 @@ class EvidenceScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final user = ref.watch(currentUserProvider);
+    final hasAccess = browserEdition || user != null;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l.evidenceTitle),
         actions: [
-          if (user != null)
+          if (hasAccess)
             IconButton(
               tooltip: l.evidenceMakeReport,
               icon: const Icon(Icons.picture_as_pdf_outlined),
@@ -37,20 +38,20 @@ class EvidenceScreen extends ConsumerWidget {
           const EmergencyAction(),
         ],
       ),
-      floatingActionButton: user == null
+      floatingActionButton: !hasAccess
           ? null
           : FloatingActionButton.extended(
               onPressed: () => _showAddSheet(context, ref),
               icon: const Icon(Icons.add),
               label: Text(l.evidenceAdd),
             ),
-      body: user == null
+      body: !hasAccess
           ? const AccountRequiredView()
           : ref.watch(evidenceStreamProvider).when(
                 loading: () => const Center(child: CircularProgressIndicator()),
                 error: (_, _) => UnavailableView(message: l.errorGeneric),
                 data: (items) => items.isEmpty
-                    ? UnavailableView(message: l.evidenceEmpty)
+                    ? UnavailableView(message: browserEdition ? '${l.evidenceEmpty}\n\n${l.browserStorageNotice}' : l.evidenceEmpty, icon: Icons.fact_check_outlined)
                     : ListView.separated(
                         padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
                         itemCount: items.length,
@@ -216,7 +217,7 @@ class _EvidenceTileState extends ConsumerState<_EvidenceTile> {
             Icon(_icon),
             const SizedBox(width: 8),
             Expanded(child: Text(_typeLabel(l), style: Theme.of(context).textTheme.titleMedium)),
-            _VerifiedBadge(verified: item.verified),
+            _VerifiedBadge(verified: item.verified, onDevice: item.onDevice),
             PopupMenuButton<String>(
               tooltip: l.evidenceDelete,
               onSelected: (_) => _confirmDelete(context),
@@ -267,21 +268,22 @@ class _EvidenceTileState extends ConsumerState<_EvidenceTile> {
 }
 
 class _VerifiedBadge extends StatelessWidget {
-  const _VerifiedBadge({required this.verified});
+  const _VerifiedBadge({required this.verified, this.onDevice = false});
   final bool verified;
+  final bool onDevice;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     return Tooltip(
-      message: l.evidenceVerifiedHint,
+      message: onDevice ? l.evidenceDeviceHint : l.evidenceVerifiedHint,
       triggerMode: TooltipTriggerMode.tap,
       child: Chip(
         visualDensity: VisualDensity.compact,
         avatar: Icon(verified ? Icons.verified : Icons.hourglass_top, size: 18,
             color: verified ? scheme.primary : scheme.outline),
-        label: Text(verified ? l.evidenceVerified : l.evidencePending),
+        label: Text(verified ? (onDevice ? l.evidenceFingerprinted : l.evidenceVerified) : l.evidencePending),
       ),
     );
   }

@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../core/demo.dart';
 import '../../rules_engine/rules_engine.dart';
 import '../auth/auth_service.dart';
 import '../evidence/evidence_repository.dart';
@@ -46,6 +47,7 @@ class CheckRepository {
   /// "check" evidence item that points to it, then uploads any photos as
   /// photo evidence. Returns the check id.
   Future<String> save(CheckOutcome outcome) async {
+    if (browserEdition) return _saveInBrowser(outcome);
     final user = _ref.read(currentUserProvider);
     if (user == null) throw NotSignedInException();
     final homeId = _ref.read(homeProfileProvider).id;
@@ -82,6 +84,30 @@ class CheckRepository {
       await evidence.addPhoto(photo);
     }
     return checkDoc.id;
+  }
+}
+
+extension on CheckRepository {
+  /// Browser version: the check summary and photos go into the local
+  /// evidence log (fingerprinted on the device).
+  Future<String> _saveInBrowser(CheckOutcome outcome) async {
+    final evidence = _ref.read(evidenceRepositoryProvider);
+    final e = outcome.evaluation;
+    final checkId = newId();
+    await evidence.addText(
+      EvidenceType.check,
+      jsonEncode({
+        'check': outcome.checkId,
+        'level': e.level.name,
+        'matchedRuleIds': e.matchedRuleIds,
+        'rulesVersion': e.rulesVersion,
+      }),
+      checkId: checkId,
+    );
+    for (final photo in outcome.photos) {
+      await evidence.addPhoto(photo);
+    }
+    return checkId;
   }
 }
 

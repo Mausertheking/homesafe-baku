@@ -179,5 +179,7 @@
   "letter.pdf.title": "Letter",
   "push.seasonal.title": "Heating season safety",
   "push.seasonal.body": "Test your CO alarm and keep vents and air grilles clear.",
-  "chat.off_topic": "Sorry, I can only help with home safety: gas, carbon monoxide, damp and mold, repairs, and your housing rights. Please ask me about one of these."
+  "chat.off_topic": "Sorry, I can only help with home safety: gas, carbon monoxide, damp and mold, repairs, and your housing rights. Please ask me about one of these.",
+  "report.footer_device": "How the fingerprints work: when an item was saved, this device recorded the time and calculated a SHA-256 fingerprint. For a photo the fingerprint comes from the photo file; for notes, symptoms, check results and letters from the item id, type and text. If the photo or text is changed in any way, its fingerprint no longer matches. In the full HomeSafe app the server records the time, which is stronger proof.",
+  "report.field.recorded_device": "Recorded on this device"
 }

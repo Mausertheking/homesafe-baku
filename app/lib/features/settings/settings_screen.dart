@@ -1,6 +1,10 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sembast/sembast.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/callables.dart';
@@ -9,7 +13,11 @@ import '../../core/settings.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
+import '../../core/platform/platform.dart';
 import '../checks/check_history.dart';
+import '../evidence/evidence_repository.dart';
+import '../evidence/local_evidence_repository.dart';
+import '../evidence/local_store.dart';
 import '../home_profile/home_profile.dart';
 import '../onboarding/onboarding_screen.dart';
 
@@ -120,12 +128,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           group(l.settingsAccount, [
             ListTile(
               leading: const Icon(Icons.person_outline_rounded),
-              title: Text(demoMode
-                  ? l.demoAccount
+              title: Text(browserEdition
+                  ? l.browserAccount
                   : user == null
                       ? l.settingsGuest
                       : l.settingsSignedInAs(user.email ?? '')),
-              trailing: demoMode
+              trailing: browserEdition
                   ? null
                   : user == null
                   ? TextButton(onPressed: () => context.push('/sign-in'), child: Text(l.signIn))
@@ -153,6 +161,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               trailing: chevron,
               onTap: () => context.push('/history'),
             ),
+            if (!browserEdition)
             SwitchListTile(
               secondary: const Icon(Icons.notifications_outlined),
               title: Text(l.settingsNotifications),
@@ -161,7 +170,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               onChanged: (v) => ref.read(settingsProvider.notifier).setNotifications(v),
             ),
           ]),
-          if (user != null)
+          if (browserEdition)
+            group(l.settingsYourData, [
+              ListTile(
+                leading: const Icon(Icons.download_outlined),
+                title: Text(l.settingsExportBrowser),
+                enabled: !_busy,
+                trailing: chevron,
+                onTap: _exportBrowser,
+              ),
+              ListTile(
+                leading: Icon(Icons.delete_forever_outlined, color: scheme.error),
+                title: Text(l.settingsDeleteBrowser, style: TextStyle(color: scheme.error)),
+                enabled: !_busy,
+                onTap: _deleteBrowser,
+              ),
+            ]),
+          if (user != null && !browserEdition)
             group(l.settingsYourData, [
               ListTile(
                 leading: const Icon(Icons.download_outlined),
@@ -200,6 +225,70 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ]),
       ),
     );
+  }
+
+  /// Browser version: everything stored in this browser, as one JSON file
+  /// (photos included as base64).
+  Future<void> _exportBrowser() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l = AppLocalizations.of(context);
+    setState(() => _busy = true);
+    try {
+      final db = await ref.read(localDatabaseProvider.future);
+      final repo = ref.read(evidenceRepositoryProvider) as LocalEvidenceRepository;
+      final items = await repo.all(includeDeleted: true);
+      final data = {
+        'exportedAt': DateTime.now().toUtc().toIso8601String(),
+        'app': 'HomeSafe (browser version)',
+        'homeProfile': ref.read(homeProfileProvider).toJson(),
+        'checkHistory': [for (final c in ref.read(checkHistoryProvider)) c.toJson()],
+        'evidence': [
+          for (final e in items)
+            {
+              'id': e.id,
+              'type': e.type.name,
+              'text': e.text,
+              'deleted': e.deleted,
+              'recordedAt': e.createdAt?.toIso8601String(),
+              'sha256': e.sha256,
+              if (e.storagePath != null) 'photoJpegBase64': base64Encode((await repo.photoBytes(e.storagePath!)) ?? const []),
+            },
+        ],
+        'letters': [for (final r in await letterStore.find(db)) {'id': r.key, ...r.value}],
+      };
+      final bytes = Uint8List.fromList(utf8.encode(const JsonEncoder.withIndent('  ').convert(data)));
+      await saveFile(bytes, 'homesafe-my-data.json', 'application/json');
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l.errorGeneric)));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _deleteBrowser() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (d) => AlertDialog(
+        title: Text(l.settingsDeleteConfirmTitle),
+        content: Text(l.settingsDeleteBrowserBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(d, false), child: Text(l.cancel)),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
+            onPressed: () => Navigator.pop(d, true),
+            child: Text(l.settingsDeleteConfirm),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    final db = await ref.read(localDatabaseProvider.future);
+    await LocalEvidenceRepository.wipe(db);
+    await ref.read(checkHistoryProvider.notifier).clear();
+    await ref.read(homeProfileProvider.notifier).clearLocal();
+    messenger.showSnackBar(SnackBar(content: Text(l.settingsDeleted)));
   }
 
   void _textPage(BuildContext context, String title, String body) {

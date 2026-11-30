@@ -10,11 +10,16 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/analytics.dart';
 import '../../core/demo.dart';
 import '../../core/callables.dart';
+import '../../core/pdf_builder.dart';
+import '../../core/platform/platform.dart';
 import '../../core/settings.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_service.dart';
+import '../evidence/evidence_repository.dart';
+import '../evidence/local_store.dart';
 import '../home_profile/home_profile.dart';
+import 'letter_templates.dart';
 
 const letterProblems = ['gas_heater', 'co_alarm_missing', 'damp_mold', 'leak', 'other'];
 const letterRecipients = ['landlord', 'building_manager', 'azerigaz', 'other'];
@@ -42,23 +47,26 @@ class LettersScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final user = ref.watch(currentUserProvider);
+    final hasAccess = browserEdition || user != null;
     final homeId = ref.watch(homeProfileProvider.select((p) => p.id));
     final lang = ref.watch(settingsProvider.select((s) => s.language));
 
     return Scaffold(
       appBar: AppBar(title: Text(l.lettersTitle), actions: const [EmergencyAction()]),
-      floatingActionButton: user == null
+      floatingActionButton: !hasAccess
           ? null
           : FloatingActionButton.extended(
               onPressed: () => context.push('/letters/new'),
               icon: const Icon(Icons.edit),
               label: Text(l.letterNew),
             ),
-      body: user == null
+      body: !hasAccess
           ? const AccountRequiredView()
+          : browserEdition
+          ? const _LocalLettersList()
           : StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
               stream: FirebaseFirestore.instance
-                  .collection('users/${user.uid}/homes/$homeId/letters')
+                  .collection('users/${user!.uid}/homes/$homeId/letters')
                   .orderBy('createdAt', descending: true)
                   .snapshots(),
               builder: (context, snap) {
@@ -88,6 +96,41 @@ class LettersScreen extends ConsumerWidget {
               },
             ),
     );
+  }
+}
+
+/// Browser version: letters saved in this browser.
+class _LocalLettersList extends ConsumerWidget {
+  const _LocalLettersList();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final lang = ref.watch(settingsProvider.select((s) => s.language));
+    return ref.watch(localLettersProvider).when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, _) => UnavailableView(message: l.errorGeneric),
+          data: (letters) => letters.isEmpty
+              ? UnavailableView(message: '${l.lettersEmpty}\n\n${l.browserStorageNotice}', icon: Icons.mail_outline_rounded)
+              : ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+                  itemCount: letters.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
+                  itemBuilder: (_, i) {
+                    final letter = letters[i];
+                    return Card(
+                      child: ListTile(
+                        contentPadding: const EdgeInsets.all(14),
+                        leading: const IconTile(icon: Icons.mail_outline_rounded),
+                        title: Text('${problemLabel(l, letter.templateId)} → ${recipientLabel(l, letter.recipient)}'),
+                        subtitle: Text(DateFormat.yMMMd(lang).format(letter.createdAt)),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => context.push('/letters/preview', extra: LetterPreviewData(body: letter.body, localPdf: true)),
+                      ),
+                    );
+                  },
+                ),
+        );
   }
 }
 
@@ -128,6 +171,17 @@ class _NewLetterScreenState extends ConsumerState<NewLetterScreen> {
     if (!_form.currentState!.validate()) return;
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
+    if (browserEdition) {
+      try {
+        await _generateInBrowser(l, messenger);
+      } catch (e) {
+        debugPrint('letter failed: $e');
+        messenger.showSnackBar(SnackBar(content: Text(l.errorGeneric)));
+      } finally {
+        if (mounted) setState(() => _busy = false);
+      }
+      return;
+    }
     try {
       final res = await ref.read(callablesProvider).call('generateLetter', {
         'homeId': ref.read(homeProfileProvider).id,
@@ -156,6 +210,39 @@ class _NewLetterScreenState extends ConsumerState<NewLetterScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// Browser version: fill the same template on this device, keep the letter
+  /// in this browser and add it to the local evidence log.
+  Future<void> _generateInBrowser(AppLocalizations l, ScaffoldMessengerState messenger) async {
+    final templates = await ref.read(letterTemplatesProvider.future);
+    final body = templates.fill(
+      templateId: _problem,
+      language: _language,
+      recipient: _recipient,
+      name: _name.text,
+      address: _address.text,
+      description: _description.text,
+      recipientName: _recipientName.text,
+      since: _since.text,
+      date: DateFormat.yMMMMd(_language).format(DateTime.now()),
+    );
+    final db = await ref.read(localDatabaseProvider.future);
+    final letterId = await saveLocalLetter(
+      db,
+      LocalLetter(
+        id: newLocalId(),
+        templateId: _problem,
+        recipient: _recipient,
+        language: _language,
+        body: body,
+        createdAt: DateTime.now(),
+      ),
+    );
+    await ref.read(evidenceRepositoryProvider).addText(EvidenceType.letter, body, letterId: letterId);
+    ref.read(analyticsProvider).log('letter_generated', {'problem': _problem, 'recipient': _recipient, 'language': _language});
+    messenger.showSnackBar(SnackBar(content: Text(l.letterSavedToLog)));
+    if (mounted) context.pushReplacement('/letters/preview', extra: LetterPreviewData(body: body, localPdf: true));
   }
 
   @override
@@ -207,12 +294,15 @@ class _NewLetterScreenState extends ConsumerState<NewLetterScreen> {
             const SizedBox(height: 12),
             TextFormField(controller: _since, decoration: InputDecoration(labelText: l.letterSince)),
             const SizedBox(height: 8),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              value: _polish,
-              onChanged: (v) => setState(() => _polish = v),
-              title: Text(l.letterPolish),
-            ),
+            // AI polishing runs on the server; the browser version fills the
+            // reviewed template only.
+            if (!browserEdition)
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                value: _polish,
+                onChanged: (v) => setState(() => _polish = v),
+                title: Text(l.letterPolish),
+              ),
             const SizedBox(height: 16),
             FilledButton.icon(
               onPressed: _busy ? null : _generate,
@@ -229,9 +319,12 @@ class _NewLetterScreenState extends ConsumerState<NewLetterScreen> {
 }
 
 class LetterPreviewData {
-  const LetterPreviewData({required this.body, this.pdfUrl});
+  const LetterPreviewData({required this.body, this.pdfUrl, this.localPdf = false});
   final String body;
   final String? pdfUrl;
+
+  /// Browser version: the PDF is made on this device when asked for.
+  final bool localPdf;
 }
 
 class LetterPreviewScreen extends StatelessWidget {
@@ -269,6 +362,15 @@ class LetterPreviewScreen extends StatelessWidget {
                 icon: const Icon(Icons.share),
                 label: Text(l.letterShare),
               ),
+              if (data.localPdf)
+                FilledButton.icon(
+                  onPressed: () async {
+                    final bytes = await buildLetterPdf(body: data.body, title: l.letterNew);
+                    await saveFile(bytes, 'HomeSafe-letter-${DateFormat('yyyy-MM-dd').format(DateTime.now())}.pdf', 'application/pdf');
+                  },
+                  icon: const Icon(Icons.picture_as_pdf),
+                  label: Text(l.letterSavePdf),
+                ),
               if (data.pdfUrl != null)
                 FilledButton.icon(
                   onPressed: () => launchUrl(Uri.parse(data.pdfUrl!), mode: LaunchMode.externalApplication),

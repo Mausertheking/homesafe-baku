@@ -18,4 +18,8 @@ cp "$ROOT"/app/lib/l10n/app_*.arb "$ROOT"/app/assets/l10n/content_*.arb "$ROOT/f
 mkdir -p "$ROOT/app/assets/legal" "$ROOT/functions/shared/legal"
 cp "$ROOT/shared/legal/rights.json" "$ROOT/app/assets/legal/"
 cp "$ROOT/shared/legal/rights.json" "$ROOT/functions/shared/legal/"
+# Letter templates: server and browser edition fill the same text.
+cp "$ROOT/shared/letters.json" "$ROOT/functions/shared/"
+cp "$ROOT/shared/letters.json" "$ROOT/app/assets/legal/"
+node "$ROOT/tool/gen_edge_shared.mjs" >/dev/null
 echo "Shared files synced."
