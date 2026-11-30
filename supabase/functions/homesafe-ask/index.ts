@@ -1,7 +1,7 @@
 // HomeSafe assistant proxy for the browser version (Supabase Edge Function).
 // The Gemini key lives only here, as the secret HOMESAFE_GEMINI_API_KEY.
 // Deploy: supabase functions deploy homesafe-ask --no-verify-jwt
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 
 import {
   BadRequest,

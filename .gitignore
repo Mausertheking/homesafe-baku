@@ -34,3 +34,6 @@ app/build/
 .DS_Store
 .idea/
 *.iml
+
+# Supabase CLI link state
+supabase/.temp/
